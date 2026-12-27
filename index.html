@@ -12,10 +12,10 @@
   <link rel="preload" as="image" href="assets/seal.webp" />
   <link rel="preload" as="image" href="assets/god-transparent.webp" />
 
-  <!-- Google Fonts matching Royal Envelope & Royal Azure typography -->
+  <!-- Google Fonts: stylish Great Vibes couple script, Noto Serif Devanagari Sanskrit, Cormorant Garamond, EB Garamond, Cinzel, Pinyon Script, Tangerine, Newsreader -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Pinyon+Script&family=Tangerine:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Noto+Serif+Devanagari:wght@500;600;700&family=Pinyon+Script&family=Tangerine:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -38,7 +38,7 @@
     <!-- Fixed viewport FX layer for celebratory petals -->
     <div class="rv-fx" data-rv="fx" aria-hidden="true"></div>
 
-    <!-- Background BAPS Shloka + Flute Audio -->
+    <!-- Extended Background BAPS Shloka + Flute Audio (~4m 19s) -->
     <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
 
     <!-- Floating Royal Maroon & Gold Music Control -->
@@ -97,11 +97,35 @@
             <img class="rv-face rv-front" src="assets/flap-top.webp" alt="" draggable="false" />
             <img class="rv-face rv-back rv-back-x" src="assets/flap-top-back.webp" alt="" draggable="false" />
 
-            <!-- Gold wax seal anchored right at envelope seam intersection -->
+            <!-- Gold wax seal stamped with Infinity Symbol -->
             <button type="button" class="rv-seal" id="rvSeal" data-rv="seal" aria-label="Open invitation">
               <span class="rv-seal-glow" data-rv="seal-glow" aria-hidden="true"></span>
               <img src="assets/seal.webp" alt="" draggable="false" />
-              <span class="rv-seal-mono" aria-hidden="true">P &amp; P</span>
+              <span class="rv-seal-mono" aria-hidden="true">
+                <svg class="rv-seal-infinity" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="sealGoldGrad" x1="15" y1="8" x2="105" y2="56" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fff4c8" />
+                      <stop offset="45%" stop-color="#e4bb5a" />
+                      <stop offset="100%" stop-color="#9b6c19" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M60 32C51 17 39 11 28 11C15 11 7 20.5 7 32C7 43.5 15 53 28 53C39 53 51 47 60 32C69 17 81 11 92 11C105 11 113 20.5 113 32C113 43.5 105 53 92 53C81 53 69 47 60 32Z"
+                    stroke="url(#sealGoldGrad)"
+                    stroke-width="6.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M60 32C51 17 39 11 28 11C15 11 7 20.5 7 32C7 43.5 15 53 28 53C39 53 51 47 60 32C69 17 81 11 92 11C105 11 113 20.5 113 32C113 43.5 105 53 92 53C81 53 69 47 60 32Z"
+                    stroke="rgba(255,248,214,0.45)"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
               <span class="rv-seal-sheen" data-rv="seal-sheen" aria-hidden="true"><i></i></span>
             </button>
           </div>
@@ -136,10 +160,10 @@
     <main id="rvMain" inert>
 
       <!-- =======================================================
-           PAGE 1: DIVINE BLESSINGS, GOD & GURUS + AKSHARDHAM MANDIR
+           PAGE 1: DIVINE BLESSINGS, GOD & GURUS + SANSKRIT SHLOKA + AKSHARDHAM MANDIR
            ======================================================= -->
       <header class="rv-hero" id="hero">
-        <!-- Responsive Akshardham Mandir Backdrop (desktop & mobile) -->
+        <!-- Responsive Single-Flag Clean Akshardham Mandir Backdrop -->
         <div class="rv-hero-art" data-rv="hero-art" aria-hidden="true">
           <div class="rv-hl" data-rv="hl">
             <picture class="rv-l-mid">
@@ -149,7 +173,7 @@
           </div>
         </div>
 
-        <!-- Top Divine Space: Transparent God & Gurus Image + Swami Shreeji + Shloka -->
+        <!-- Top Divine Space: Transparent God & Gurus + Compact Swami Shreeji + Larger Sanskrit Shloka -->
         <div class="rv-hero-text">
           <div class="rv-god-wrap" data-hero>
             <img
@@ -161,9 +185,9 @@
 
           <p class="rv-swami-title" data-hero>&ldquo;Swami Shreeji&rdquo;</p>
 
-          <p class="rv-shloka" data-hero>
-            Gunatitoksaram Brahma Bhagwan Purushottamah&nbsp;|<br />
-            Jano janann idam satyam mucyate bhavabandhanat&nbsp;||
+          <p class="rv-shloka" lang="sa" data-hero>
+            गुणातीतोऽक्षरं ब्रह्म भगवान् पुरुषोत्तमः।<br />
+            जनो जानन्निदं सत्यं मुच्यते भवबन्धनात्॥
           </p>
         </div>
 
@@ -177,8 +201,8 @@
       </header>
 
       <!-- =======================================================
-           PAGE 2 (SLIDE 3): ROYAL MAROON COUPLE & PARENTS INVITE
-           (Royal Azure Mughal-Arch Card, Watercolor BG & Hanging Lamps)
+           PAGE 2 (SLIDE 3): COUPLE & PARENTS MUGHAL-ARCH SLIDE
+           All text in crisp visible Maroon + Stylish Great Vibes Couple Font
            ======================================================= -->
       <section class="invite-section" id="invite" aria-labelledby="inviteHeading">
         <div class="invite-bg" aria-hidden="true">
@@ -233,10 +257,12 @@
 
       <!-- =======================================================
            PAGES 3–8: OUR EVENTS
-           (Royal Azure Hinged 3D Door-Swing Cards in Maroon + Color Plates)
+           1. Mandap Muhrat -> 2. Engagement -> 3. Sangeet ->
+           4. Haldi (10 AM) -> 5. Grah Shanti (11 AM) -> 6. Wedding (6 PM)
+           All text in crisp visible Maroon, larger typography, top-aligned icons, no dots
            ======================================================= -->
       <section class="events-section" id="events" aria-labelledby="eventsHeading">
-        <!-- Ambient floating maroon-and-gold Indian royal ornaments -->
+        <!-- Ambient floating ornaments (natural peacock & nazar preserved) -->
         <div class="events-decor" aria-hidden="true">
           <img src="assets/event_3.webp" alt="" class="evt-decor evt-d1" loading="lazy" />
           <img src="assets/event_1.webp" alt="" class="evt-decor evt-d2" loading="lazy" />
@@ -274,12 +300,6 @@
                   </div>
                   <p class="event-venue">Shanti Resort, Valsad</p>
                   <p class="event-note">Colors Encouraged: Orange &amp; Gold</p>
-                  <div class="color-palette" role="list" aria-label="Encouraged colors: Orange and Gold">
-                    <span class="color-dot" role="listitem" style="--c:#E8731E" title="Saffron Orange"></span>
-                    <span class="color-dot" role="listitem" style="--c:#F5A432" title="Marigold"></span>
-                    <span class="color-dot" role="listitem" style="--c:#D4AF37" title="Antique Gold"></span>
-                    <span class="color-dot" role="listitem" style="--c:#F2D98D" title="Champagne Gold"></span>
-                  </div>
                   <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
                     OPEN IN MAPS
@@ -304,18 +324,10 @@
                   </div>
                   <p class="event-venue">Shanti Resort, Valsad</p>
                   <p class="event-note">
+                    Colors Encouraged:<br />
                     Females: Pastels &middot; Males: Deeper Shades<br />
                     <span class="event-note-sub">(Pink, Blue, Green, Off White, Black, Brown, Wine)</span>
                   </p>
-                  <div class="color-palette color-palette--dense" role="list" aria-label="Encouraged colors: Pink, Blue, Green, Off White, Black, Brown, Wine">
-                    <span class="color-dot" role="listitem" style="--c:#F3B8C8" title="Pastel Pink"></span>
-                    <span class="color-dot" role="listitem" style="--c:#4B6B94" title="Blue"></span>
-                    <span class="color-dot" role="listitem" style="--c:#5A8B6F" title="Green"></span>
-                    <span class="color-dot" role="listitem" style="--c:#F6F0E4" title="Off White"></span>
-                    <span class="color-dot" role="listitem" style="--c:#232024" title="Black"></span>
-                    <span class="color-dot" role="listitem" style="--c:#6B442A" title="Brown"></span>
-                    <span class="color-dot" role="listitem" style="--c:#6E1B2F" title="Wine"></span>
-                  </div>
                   <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
                     OPEN IN MAPS
@@ -340,18 +352,10 @@
                   </div>
                   <p class="event-venue">Shanti Resort, Valsad</p>
                   <p class="event-note">
-                    Colors Encouraged: Same as Engagement<br />
-                    <span class="event-note-sub">(Pastels &amp; Deeper Shades)</span>
+                    Colors Encouraged:<br />
+                    Females: Pastels &middot; Males: Deeper Shades<br />
+                    <span class="event-note-sub">(Pink, Blue, Green, Off White, Black, Brown, Wine)</span>
                   </p>
-                  <div class="color-palette color-palette--dense" role="list" aria-label="Encouraged colors: Pink, Blue, Green, Off White, Black, Brown, Wine">
-                    <span class="color-dot" role="listitem" style="--c:#F3B8C8" title="Pastel Pink"></span>
-                    <span class="color-dot" role="listitem" style="--c:#4B6B94" title="Blue"></span>
-                    <span class="color-dot" role="listitem" style="--c:#5A8B6F" title="Green"></span>
-                    <span class="color-dot" role="listitem" style="--c:#F6F0E4" title="Off White"></span>
-                    <span class="color-dot" role="listitem" style="--c:#232024" title="Black"></span>
-                    <span class="color-dot" role="listitem" style="--c:#6B442A" title="Brown"></span>
-                    <span class="color-dot" role="listitem" style="--c:#6E1B2F" title="Wine"></span>
-                  </div>
                   <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
                     OPEN IN MAPS
@@ -361,57 +365,45 @@
             </div>
           </article>
 
-          <!-- EVENT 4 (RIGHT): Grah Shanti -->
+          <!-- EVENT 4 (RIGHT): Haldi (BEFORE Grah Shanti, 10:00 AM) -->
           <article class="event-card event-card--right">
             <div class="event-card-inner">
               <div class="event-card-panel">
                 <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/grah-shanti.webp" alt="Grah Shanti sacred puja kalash illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name">Grah Shanti</h3>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">10:00 AM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">Colors Encouraged: Maroon, Red, Lavender &amp; Off White</p>
-                  <div class="color-palette" role="list" aria-label="Encouraged colors: Maroon, Red, Lavender, Off White">
-                    <span class="color-dot" role="listitem" style="--c:#681427" title="Royal Maroon"></span>
-                    <span class="color-dot" role="listitem" style="--c:#C12735" title="Crimson Red"></span>
-                    <span class="color-dot" role="listitem" style="--c:#BCA3DC" title="Lavender"></span>
-                    <span class="color-dot" role="listitem" style="--c:#F6F0E4" title="Off White"></span>
-                  </div>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- EVENT 5 (LEFT): Haldi -->
-          <article class="event-card event-card--left">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
                 <div class="event-card-body">
                   <img src="assets/haldi.webp" alt="Haldi brass bowl and marigold illustration" class="event-illustration" loading="lazy" />
                   <h3 class="event-name">Haldi</h3>
                   <span class="event-rule" aria-hidden="true"></span>
                   <div class="event-datetime">
                     <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">12:00 PM</p>
+                    <p class="event-time">10:00 AM</p>
                   </div>
                   <p class="event-venue">Shanti Resort, Valsad</p>
                   <p class="event-note">Colors Encouraged: Lavender &amp; Off White</p>
-                  <div class="color-palette" role="list" aria-label="Encouraged colors: Lavender and Off White">
-                    <span class="color-dot" role="listitem" style="--c:#C7B3E6" title="Soft Lavender"></span>
-                    <span class="color-dot" role="listitem" style="--c:#9B7DC6" title="Wisteria Lavender"></span>
-                    <span class="color-dot" role="listitem" style="--c:#FAF6EE" title="Pearl White"></span>
-                    <span class="color-dot" role="listitem" style="--c:#EDE5D5" title="Warm Off White"></span>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    OPEN IN MAPS
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 5 (LEFT): Grah Shanti (AFTER Haldi, 11:00 AM) -->
+          <article class="event-card event-card--left">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/grah-shanti.webp" alt="Grah Shanti sacred puja kalash illustration" class="event-illustration" loading="lazy" />
+                  <h3 class="event-name">Grah Shanti</h3>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">11:00 AM</p>
                   </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">Colors Encouraged: Maroon, Red, Lavender &amp; Off White</p>
                   <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
                     OPEN IN MAPS
@@ -436,14 +428,6 @@
                   </div>
                   <p class="event-venue">Shanti Resort, Valsad</p>
                   <p class="event-note">Surprise us with colors of your choice!</p>
-                  <div class="color-palette" role="list" aria-label="Colors of your choice">
-                    <span class="color-dot" role="listitem" style="--c:#7B172E" title="Royal Maroon"></span>
-                    <span class="color-dot" role="listitem" style="--c:#D4AF37" title="Antique Gold"></span>
-                    <span class="color-dot" role="listitem" style="--c:#2D6E5C" title="Emerald"></span>
-                    <span class="color-dot" role="listitem" style="--c:#DC7A93" title="Rose Blush"></span>
-                    <span class="color-dot" role="listitem" style="--c:#6A3D72" title="Royal Plum"></span>
-                    <span class="color-dot" role="listitem" style="--c:#F7EFE2" title="Ivory"></span>
-                  </div>
                   <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
                     OPEN IN MAPS
@@ -589,8 +573,8 @@
                       <label class="rv-chip"><input type="checkbox" name="events" value="Mandap Muhrat" checked /><span>Mandap Muhrat</span></label>
                       <label class="rv-chip"><input type="checkbox" name="events" value="Engagement" checked /><span>Engagement</span></label>
                       <label class="rv-chip"><input type="checkbox" name="events" value="Sangeet Sandhya" checked /><span>Sangeet Sandhya</span></label>
-                      <label class="rv-chip"><input type="checkbox" name="events" value="Grah Shanti" checked /><span>Grah Shanti</span></label>
                       <label class="rv-chip"><input type="checkbox" name="events" value="Haldi" checked /><span>Haldi</span></label>
+                      <label class="rv-chip"><input type="checkbox" name="events" value="Grah Shanti" checked /><span>Grah Shanti</span></label>
                       <label class="rv-chip"><input type="checkbox" name="events" value="Wedding" checked /><span>Wedding</span></label>
                     </div>
                   </div>
@@ -636,12 +620,12 @@
 
         <div class="rv-c-sign" data-r>
           <span class="rv-wl">With Love,</span>
-          <span class="rv-who">Preetu &amp; Pranav</span>
+          <span class="rv-who">Preetu <span class="rv-who-amp">&amp;</span> Pranav</span>
         </div>
 
         <span class="rv-closing-rule" aria-hidden="true" data-r></span>
 
-        <!-- Prominent Jai Swaminarayan centerpiece -->
+        <!-- Refined Jai Swaminarayan centerpiece -->
         <div class="rv-jai-wrap" data-r>
           <p class="rv-jai">Jai Swaminarayan</p>
           <p class="rv-family-line">Bipin &middot; Leena &middot; Charan &middot; Ishita &middot; Param</p>

@@ -1,8 +1,9 @@
 /* ==========================================================================
-   PREETU & PRANAV — ROYAL MAROON WEDDING INVITATION (REFINED EDITION)
-   Deep Royal Velvet Maroon reserved for Cover Envelope & Closing Footer;
-   Luminous Soft Ruby-Maroon + Antique Gold + Botanical Emerald-Sage +
-   Warm Espresso-Taupe color harmony across all inner invitation pages.
+   PREETU & PRANAV — ROYAL MAROON WEDDING INVITATION
+   All inner typography rendered crisply in rich, clearly visible Royal Maroon;
+   Cover Envelope & Closing Footer in deep velvet royal maroon.
+   Stylish Great Vibes calligraphy for couple names, Noto Serif Devanagari
+   for the sacred Sanskrit shloka, and embossed Infinity symbol on the wax seal.
    ========================================================================== */
 
 :root {
@@ -10,23 +11,21 @@
   --maroon-velvet: #4a0e1b;
   --maroon-velvet-mid: #631526;
 
-  /* Luminous Soft Ruby-Maroon & Multi-Tone Harmony (Inner Pages) */
-  --ink: #842238;
-  --maroon-deep: #842238;
-  --maroon: #942942;
-  --maroon-hover: #ab334f;
-  --maroon-soft: #a33d54;
-  --accent: #8c243b;
-  --emerald: #2f5d4e;
-  --rose: #b84f65;
-  --body: #5d4e4a;
-  --ink-soft: #665651;
+  /* Crisp Visible Royal Maroon for All Inner Fonts */
+  --ink: #6b1226;
+  --maroon-deep: #5e0e20;
+  --maroon: #75172d;
+  --maroon-hover: #8d1f39;
+  --maroon-soft: #821d34;
+  --accent: #73162b;
+  --body: #70162b;
+  --ink-soft: #781c31;
 
-  /* Antique Gold & Parchment Ivory */
+  /* Antique Gold Borders / Rules & Parchment Ivory */
   --gold: #b88c3e;
   --gold-bright: #ddb05c;
   --gold-deep: #966d24;
-  --gold-text: #8c6420;
+  --gold-text: #70162b;
   --page: #f5f0ea;
   --ivory: #faf4e8;
   --cream: #f4ebdc;
@@ -35,6 +34,8 @@
   --cover-text: #f3eadc;
 
   /* Typography */
+  --couple-font: "Great Vibes", "Pinyon Script", cursive;
+  --sanskrit: "Noto Serif Devanagari", "Cormorant Garamond", serif;
   --script: "Pinyon Script", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
   --eb: "EB Garamond", Georgia, serif;
@@ -150,7 +151,7 @@ body {
 }
 
 /* ==========================================================================
-   FLOATING LUMINOUS ROSE-MAROON & GOLD MUSIC TOGGLE
+   FLOATING ROYAL MAROON & GOLD MUSIC TOGGLE
    ========================================================================== */
 .music-fab {
   position: fixed;
@@ -263,7 +264,7 @@ body {
 }
 
 /* ==========================================================================
-   COVER: 3D 4-FLAP DEEP ROYAL MAROON ENVELOPE
+   COVER: 3D 4-FLAP DEEP ROYAL MAROON ENVELOPE + EMBOSSED INFINITY SEAL
    ========================================================================== */
 .rv .rv-cover {
   z-index: 50;
@@ -529,20 +530,20 @@ body {
 }
 
 .rv .rv-seal-mono {
-  font-family: var(--serif);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  background: linear-gradient(#f6de95 0%, #d2a64c 55%, #a97c2c 100%);
-  color: transparent;
-  filter: drop-shadow(0.64cqw 1.28cqw 1cqw #2e1f05d9) drop-shadow(-0.46cqw -0.64cqw 0.27cqw #fff3c8cc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  place-items: center;
-  font-size: 24.7cqw;
-  font-weight: 600;
   display: grid;
+  place-items: center;
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+
+.rv .rv-seal-infinity {
+  width: 56%;
+  height: auto;
+  display: block;
+  filter:
+    drop-shadow(0.64cqw 1.28cqw 1cqw #2e1f05d9)
+    drop-shadow(-0.42cqw -0.56cqw 0.35cqw #fff3c8cc);
 }
 
 .rv .rv-seal-glow {
@@ -609,15 +610,13 @@ body {
 }
 
 /* ==========================================================================
-   PAGE 1: HERO — GOD & GURUS (TRANSPARENT BG) + SHLOKA + AKSHARDHAM MANDIR
-   Single-flag clean Mandir lifted higher for balanced, majestic framing!
+   PAGE 1: HERO — GOD & GURUS + SMALL SWAMI SHREEJI + BIG SANSKRIT SHLOKA + CLEAN MANDIR
    ========================================================================== */
 .rv .rv-hero {
   height: var(--svh);
   min-height: 680px;
-  background:
-    radial-gradient(90% 55% at 50% 18%, #fffdf9 0%, #fcf0e6 58%, #f8e7db 100%);
-  padding: clamp(26px, 4.2svh, 46px) 18px 0;
+  background: linear-gradient(180deg, #b6d1ec 0%, #dbe8f5 32%, #f4ede6 62%, var(--ivory) 100%);
+  padding: clamp(32px, 5svh, 52px) 18px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -634,7 +633,7 @@ body {
 
 .rv .rv-hero-art .rv-hl {
   position: absolute;
-  inset: 0 -4%;
+  inset: -3%;
 }
 
 .rv .rv-hero-art .rv-l-mid {
@@ -645,26 +644,19 @@ body {
   display: block;
 }
 
-/* Mobile: lift Mandir higher so spire sits proudly right below the Shloka with zero awkward gap */
+/* Native 9:16 portrait Mandir fills screen cleanly edge-to-edge */
 .rv .rv-hl img {
   position: absolute;
-  left: 0;
-  bottom: 0;
+  inset: 0;
   width: 100%;
-  height: 112%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 82%;
+  object-position: 50% 52%;
 }
 
+/* Let native 9:16 sky gradient shine cleanly on mobile (gentle top wash only on desktop) */
 .rv .rv-hero-art::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
-  z-index: 1;
-  background: linear-gradient(var(--sky), rgba(252, 244, 237, 0));
+  content: none;
 }
 
 .rv .rv-hero::after {
@@ -673,7 +665,7 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 13%;
+  height: 11%;
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(rgba(250, 244, 232, 0), rgba(250, 244, 232, 0.72) 68%, var(--ivory));
@@ -686,7 +678,7 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 6px;
+  gap: 7px;
   width: 100%;
   max-width: 720px;
 }
@@ -698,33 +690,35 @@ body {
 }
 
 .rv .rv-god-img {
-  width: min(318px, 84vw);
+  width: min(320px, 84vw);
   height: auto;
-  max-height: 26svh;
+  max-height: 22.5svh;
   object-fit: contain;
-  filter: drop-shadow(0 4px 14px rgba(132, 34, 56, 0.08));
+  filter: drop-shadow(0 4px 14px rgba(107, 18, 38, 0.08));
 }
 
+/* Smaller, subtle Swami Shreeji title in maroon */
 .rv .rv-swami-title {
   font-family: var(--serif);
-  font-size: clamp(20px, 5vw, 25px);
+  font-size: clamp(14.5px, 3.6vw, 17px);
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--maroon-deep);
   margin-top: 2px;
-  text-shadow: 0 1px 12px rgba(255, 250, 244, 0.92);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.92);
 }
 
+/* Bigger crisp Sanskrit Devanagari Shloka in rich visible maroon */
 .rv .rv-shloka {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(13.5px, 3.5vw, 17px);
-  line-height: 1.45;
-  color: var(--gold-text);
-  max-width: min(350px, 92vw);
-  letter-spacing: 0.015em;
-  text-shadow: 0 1px 10px rgba(255, 250, 244, 0.95);
+  font-family: var(--sanskrit);
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(16px, 4.15vw, 21px);
+  line-height: 1.56;
+  color: var(--maroon);
+  max-width: min(368px, 94vw);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
 }
 
 .rv .rv-scroll-cue {
@@ -739,7 +733,8 @@ body {
   gap: 2px;
   text-decoration: none;
   color: var(--maroon-deep);
-  opacity: 0.86;
+  font-weight: 600;
+  opacity: 0.9;
   transition: opacity 0.25s ease;
 }
 
@@ -769,7 +764,7 @@ body {
 
 /* ==========================================================================
    PAGE 2 (SLIDE 3): COUPLE & PARENTS MUGHAL-ARCH SLIDE
-   Natural Peacock Watercolor BG + Lighter Rose-Maroon Card + Multi-Tone Copy
+   ALL TEXT IN CLEAR VISIBLE MAROON + STYLISH BIGGER COUPLE FONT
    ========================================================================== */
 .invite-section {
   position: relative;
@@ -800,7 +795,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(85% 70% at 50% 48%, rgba(250, 244, 232, 0.52) 0%, rgba(250, 244, 232, 0.06) 72%);
+  background: radial-gradient(85% 70% at 50% 48%, rgba(250, 244, 232, 0.54) 0%, rgba(250, 244, 232, 0.06) 72%);
 }
 
 .invite-fg {
@@ -828,7 +823,7 @@ body {
   position: relative;
   z-index: 2;
   width: min(410px, 91vw);
-  filter: drop-shadow(0 22px 46px rgba(132, 34, 56, 0.17));
+  filter: drop-shadow(0 22px 46px rgba(107, 18, 38, 0.17));
 }
 
 .invite-card-frame {
@@ -839,8 +834,8 @@ body {
 
 .invite-card-text {
   position: absolute;
-  inset: 21% 0 9.5%;
-  padding: 0 14.5%;
+  inset: 19% 0 9%;
+  padding: 0 13.5%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -848,45 +843,47 @@ body {
   text-align: center;
 }
 
-/* Rich Multi-Tone Luxury Typography Palette on Couple Card */
+/* 100% Crisp Visible Royal Maroon Typography on Page 2 */
 .invite-overline {
   font-family: var(--serif);
   font-style: italic;
+  font-weight: 600;
   font-size: clamp(12.5px, 3.2vw, 15px);
-  color: var(--emerald);
-  margin-bottom: 4px;
+  color: var(--maroon);
+  margin-bottom: 3px;
 }
 
 .invite-divine-names {
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(11.5px, 2.8vw, 13.6px);
-  line-height: 1.38;
-  color: var(--gold-deep);
+  font-weight: 700;
+  font-size: clamp(11.8px, 2.9vw, 14px);
+  line-height: 1.35;
+  color: var(--maroon-deep);
   max-width: 34ch;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .invite-kicker {
   font-family: var(--serif);
+  font-weight: 500;
   font-size: clamp(12px, 3vw, 14.5px);
-  line-height: 1.42;
+  line-height: 1.38;
   letter-spacing: 0.015em;
-  color: var(--body);
+  color: var(--maroon);
   max-width: 26ch;
 }
 
 .invite-rule {
-  width: min(25px, 7.2vw);
+  width: min(24px, 7vw);
   height: auto;
-  margin: 9px auto;
+  margin: 7px auto;
 }
 
 .invite-names {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .invite-person {
@@ -895,58 +892,61 @@ body {
   align-items: center;
 }
 
+/* Stylish Bigger Calligraphy Couple Font (Great Vibes) in Maroon */
 .invite-name {
-  font-family: var(--serif);
+  font-family: var(--couple-font);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(32px, 9.2vw, 48px);
+  font-style: normal;
+  font-size: clamp(42px, 11.4vw, 56px);
   line-height: 1.02;
   color: var(--maroon-deep);
+  letter-spacing: 0.01em;
 }
 
 .invite-parent {
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(11.2px, 2.8vw, 13.8px);
-  line-height: 1.35;
-  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: clamp(11.4px, 2.85vw, 13.8px);
+  line-height: 1.32;
+  color: var(--maroon);
   margin-top: 2px;
 }
 
 .invite-amp {
-  font-family: var(--script);
-  font-size: clamp(22px, 5.8vw, 31px);
-  line-height: 1;
-  color: var(--gold);
-  margin: 1px 0;
+  font-family: var(--couple-font);
+  font-size: clamp(26px, 6.8vw, 34px);
+  line-height: 0.95;
+  color: var(--maroon-soft);
+  margin: 2px 0 0;
 }
 
 .invite-meta {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .invite-date {
   font-family: var(--caps);
   font-weight: 600;
-  font-size: clamp(11.8px, 3vw, 14.2px);
+  font-size: clamp(12px, 3.1vw, 14.5px);
   letter-spacing: 0.14em;
-  color: var(--emerald);
+  color: var(--maroon-deep);
 }
 
 .date-ord {
   font-size: 0.62em;
   vertical-align: super;
-  color: var(--gold-deep);
+  color: var(--maroon);
   margin-left: 1px;
 }
 
 .invite-venue {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(13px, 3.2vw, 15.5px);
-  color: var(--rose);
-  margin-top: 3px;
+  font-weight: 600;
+  font-size: clamp(13.5px, 3.3vw, 16px);
+  color: var(--maroon);
+  margin-top: 2px;
 }
 
 /* Staggered Card Text Reveal */
@@ -990,8 +990,9 @@ body {
 }
 
 /* ==========================================================================
-   PAGES 3–8: OUR EVENTS — LIGHTER ROSE-MAROON HINGED CARDS + MULTI-TONE
-   ALL DETAILS REFINED 2 POINTS SMALLER FOR AIRY LUXURY BALANCE
+   PAGES 3–8: OUR EVENTS — LIGHT ROSE-MAROON HINGED CARDS
+   ALL TEXT IN CRISP VISIBLE MAROON, LARGER FONTS, SAME-HEIGHT MULTI-LINE TITLES,
+   TOP-SHIFTED COMPACT ILLUSTRATIONS, ZERO COLOR PALETTE DOTS
    ========================================================================== */
 .events-section {
   position: relative;
@@ -1046,17 +1047,17 @@ body {
 
 .events-eyebrow {
   font-family: var(--caps);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.42em;
-  color: var(--gold-deep);
+  color: var(--maroon);
   margin-bottom: 8px;
 }
 
 .events-title {
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2.2rem, 8.5vw, 3.2rem);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 8.5vw, 3.2rem);
   color: var(--maroon-deep);
   line-height: 1.1;
 }
@@ -1107,7 +1108,7 @@ body {
   height: 100%;
   opacity: 0;
   will-change: transform, opacity;
-  filter: drop-shadow(0 18px 36px rgba(132, 34, 56, 0.16));
+  filter: drop-shadow(0 18px 36px rgba(107, 18, 38, 0.16));
   transition:
     transform 1.25s cubic-bezier(0.2, 0.9, 0.25, 1),
     opacity 0.55s ease;
@@ -1136,16 +1137,18 @@ body {
   pointer-events: none;
 }
 
+/* Positioned from top so illustration sits high near card crest + room for larger readable maroon text */
 .event-card-body {
   position: absolute;
-  top: 6.5%;
-  bottom: 24.8%;
+  top: 5%;
+  bottom: 24.5%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 2.5%;
   text-align: center;
-  gap: clamp(3.5px, 0.8vw, 7px);
+  gap: clamp(4px, 1vw, 8px);
   opacity: 0;
   transform: translateY(12px);
   transition:
@@ -1168,13 +1171,14 @@ body {
   transform: translateY(0);
 }
 
+/* Compact top-shifted event illustration */
 .event-illustration {
-  width: 34%;
-  max-width: 120px;
+  width: 28.5%;
+  max-width: 102px;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  margin-top: -2%;
-  margin-bottom: 1px;
+  margin-top: 0;
+  margin-bottom: 2px;
   animation: evtFloat 3.8s ease-in-out infinite;
 }
 
@@ -1183,50 +1187,51 @@ body {
     transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-5px) rotate(-1.4deg);
+    transform: translateY(-4px) rotate(-1.3deg);
   }
 }
 
-/* All event details refined 2 points smaller + multi-tone luxury color palette */
+/* Bigger Visible Maroon Typography + Same Height on Multi-Line Titles */
 .event-name {
   font-family: var(--tangerine);
   font-weight: 700;
-  font-size: clamp(1.92rem, 7.6vw, 2.75rem);
-  line-height: 0.92;
+  font-size: clamp(2.25rem, 8.8vw, 3.1rem);
+  line-height: 0.94;
   color: var(--maroon-deep);
 }
 
 .event-name--mid {
-  font-size: clamp(1.7rem, 6.8vw, 2.48rem);
-  line-height: 0.92;
+  font-size: clamp(2.05rem, 8vw, 2.85rem);
+  line-height: 0.94;
 }
 
 .event-name--compact {
-  font-size: clamp(1.52rem, 6vw, 2.2rem);
-  line-height: 0.92;
+  font-size: clamp(1.88rem, 7.2vw, 2.55rem);
+  line-height: 0.94;
 }
 
 .event-name span {
   display: inline-block;
-  font-size: 0.88em;
+  font-size: 1em;
 }
 
 .event-sub {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(9.5px, 2.4vw, 12px);
-  line-height: 1.25;
-  color: var(--gold-deep);
+  font-weight: 600;
+  font-size: clamp(12px, 3.1vw, 14.5px);
+  line-height: 1.28;
+  color: var(--maroon);
   max-width: 24ch;
 }
 
 .event-rule {
   display: block;
-  width: 42px;
+  width: 48px;
   height: 1px;
   margin: 2px auto;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--maroon), transparent);
+  opacity: 0.45;
 }
 
 .event-datetime {
@@ -1238,139 +1243,96 @@ body {
 .event-date {
   font-family: var(--caps);
   font-weight: 600;
-  font-size: clamp(9px, 2.25vw, 11.5px);
-  letter-spacing: 0.1em;
-  color: var(--emerald);
+  font-size: clamp(11.5px, 2.95vw, 14px);
+  letter-spacing: 0.09em;
+  color: var(--maroon-deep);
 }
 
 .event-time {
   font-family: var(--caps);
   font-weight: 600;
-  font-size: clamp(9px, 2.2vw, 11.2px);
-  letter-spacing: 0.16em;
-  color: var(--rose);
+  font-size: clamp(11.5px, 2.95vw, 14px);
+  letter-spacing: 0.14em;
+  color: var(--maroon);
 }
 
 .event-venue {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(11.5px, 2.9vw, 14.8px);
-  line-height: 1.2;
-  color: var(--maroon-soft);
+  font-weight: 600;
+  font-size: clamp(14.5px, 3.7vw, 18px);
+  line-height: 1.22;
+  color: var(--maroon-deep);
 }
 
 .event-note {
   font-family: var(--eb);
-  font-size: clamp(9.2px, 2.25vw, 11.5px);
-  line-height: 1.28;
-  color: var(--body);
-  max-width: 72%;
+  font-weight: 500;
+  font-size: clamp(11.2px, 2.85vw, 13.6px);
+  line-height: 1.32;
+  color: var(--maroon);
+  max-width: 70%;
 }
 
 .event-note-sub {
-  font-size: 0.93em;
-  opacity: 0.92;
+  font-size: 0.92em;
 }
 
-/* Circular Color Palette Plate inside EVERY Event Card */
-.color-palette {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  margin: 3px auto 2px;
-  padding: 4.5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 252, 246, 0.85);
-  border: 1px solid rgba(184, 140, 62, 0.42);
-  box-shadow: 0 2px 10px rgba(132, 34, 56, 0.08);
-  max-width: 88%;
-}
-
-.color-palette--dense {
-  gap: 4.5px;
-  padding: 4px 8.5px;
-}
-
-.color-dot {
-  width: 15.5px;
-  height: 15.5px;
-  border-radius: 50%;
-  background: var(--c);
-  border: 1.5px solid rgba(186, 144, 68, 0.9);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.42),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.15),
-    0 2px 5px rgba(100, 24, 42, 0.16);
-  position: relative;
-  flex: none;
-  transition: transform 0.2s var(--ease);
-}
-
-.color-palette--dense .color-dot {
-  width: 13.5px;
-  height: 13.5px;
-}
-
-.color-dot:hover {
-  transform: scale(1.22);
-}
-
+/* Clean, refined compact Maroon OPEN IN MAPS CTA */
 .event-map {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 2px;
+  margin-top: 3px;
   padding-bottom: 2px;
   font-family: var(--caps);
   font-weight: 600;
-  font-size: clamp(8.2px, 2vw, 9.8px);
-  letter-spacing: 0.14em;
-  color: var(--gold-deep);
+  font-size: clamp(9px, 2.2vw, 10.5px);
+  letter-spacing: 0.13em;
+  color: var(--maroon-deep);
   text-decoration: none;
-  border-bottom: 1px solid rgba(150, 109, 36, 0.45);
-  transition: color 0.25s ease, border-color 0.25s ease;
+  border-bottom: 1px solid rgba(94, 14, 32, 0.5);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
 .event-map svg {
-  width: 9px;
+  width: 9.5px;
   height: 11px;
   flex: none;
 }
 
 .event-map:hover {
-  color: var(--maroon);
-  border-bottom-color: var(--maroon);
+  color: var(--maroon-hover);
+  border-bottom-color: var(--maroon-hover);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   PAGE 9 (PART 1): COUNTDOWN & GOLD FOIL SCRATCH SAVE-THE-DATE
+   PAGE 9 (PART 1): COUNTDOWN & GOLD FOIL SCRATCH SAVE-THE-DATE (ALL MAROON)
    ========================================================================== */
 .rv .rv-h2 {
   font-family: var(--script);
-  color: var(--ink);
+  color: var(--maroon-deep);
   text-align: center;
   text-wrap: balance;
-  font-size: 44px;
-  line-height: 56px;
+  font-size: 46px;
+  line-height: 58px;
 }
 
 .rv .rv-btn {
   min-height: 48px;
-  color: var(--ink);
+  color: var(--maroon-deep);
   cursor: pointer;
   transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.2s var(--ease), border-color 0.3s var(--ease);
   background: transparent;
-  border: 1px solid rgba(140, 36, 59, 0.68);
+  border: 1px solid rgba(94, 14, 32, 0.72);
   border-radius: 24px;
   justify-content: center;
   align-items: center;
   gap: 8px;
   padding: 11px 22px;
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 17.5px;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   display: inline-flex;
@@ -1397,7 +1359,7 @@ body {
 .rv .rv-btn-sm {
   min-height: 42px;
   padding: 8px 18px;
-  font-size: 16px;
+  font-size: 16.5px;
 }
 
 .rv .rv-diamond {
@@ -1466,9 +1428,9 @@ body {
 
 .rv .rv-lockup-side span {
   font-size: 21px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 26px;
-  color: var(--emerald);
+  color: var(--maroon);
 }
 
 .rv .rv-day {
@@ -1476,7 +1438,7 @@ body {
   text-align: center;
   min-width: 75px;
   font-size: 64px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 64px;
   display: inline-block;
   color: var(--maroon-deep);
@@ -1484,7 +1446,8 @@ body {
 
 .rv .rv-year {
   letter-spacing: 0.08em;
-  color: var(--gold-deep);
+  color: var(--maroon);
+  font-weight: 600;
   font-size: 18px;
   line-height: 22px;
 }
@@ -1492,9 +1455,10 @@ body {
 .rv .rv-closer {
   text-align: center;
   font-size: 21px;
+  font-weight: 500;
   font-style: italic;
   line-height: 1.25;
-  color: var(--body);
+  color: var(--maroon);
 }
 
 .rv .rv-closer span {
@@ -1521,7 +1485,7 @@ body {
   display: flex;
   position: absolute;
   inset: 0;
-  box-shadow: 0 8px 26px rgba(132, 34, 56, 0.08);
+  box-shadow: 0 8px 26px rgba(107, 18, 38, 0.08);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -1554,11 +1518,12 @@ body {
 .rv .rv-foil-hint {
   z-index: 2;
   text-align: center;
-  color: #5a4210;
-  text-shadow: 0 1px rgba(255, 236, 180, 0.5);
+  color: #54101f;
+  text-shadow: 0 1px rgba(255, 236, 180, 0.65);
   pointer-events: none;
   transition: opacity 0.4s var(--ease);
   font-size: 27px;
+  font-weight: 600;
   font-style: italic;
   line-height: 33px;
   position: absolute;
@@ -1612,7 +1577,7 @@ body {
 .rv .rv-cd b {
   letter-spacing: -0.01em;
   font-size: 38px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 46px;
   color: var(--maroon-deep);
   transition: transform 0.25s var(--ease);
@@ -1623,12 +1588,13 @@ body {
 }
 
 .rv .rv-cd span {
-  color: var(--body);
-  font-size: 16px;
+  color: var(--maroon);
+  font-weight: 600;
+  font-size: 16.5px;
 }
 
 .rv .rv-cd-div {
-  background: rgba(184, 140, 62, 0.5);
+  background: rgba(184, 140, 62, 0.55);
   width: 1px;
   height: 58px;
 }
@@ -1663,7 +1629,7 @@ body {
 }
 
 /* ==========================================================================
-   PAGE 9 (PART 2): FULL SEMICIRCULAR ARCH RSVP + HASHTAG SECTION
+   PAGE 9 (PART 2): FULL SEMICIRCULAR ARCH RSVP + HASHTAG (ALL MAROON TEXT)
    ========================================================================== */
 .rv .rv-reply {
   flex-direction: column;
@@ -1673,10 +1639,9 @@ body {
   display: flex;
 }
 
-/* TRUE FULL HALF-CIRCLE ARCH ON TOP (full aadha circle wala!) */
 .rv .rv-card--full-arch {
   --arch-w: min(372px, 100%);
-  background: rgba(255, 254, 250, 0.92);
+  background: rgba(255, 254, 250, 0.94);
   border: 1px solid rgba(184, 140, 62, 0.85);
   border-radius: 999px 999px 0 0;
   flex-direction: column;
@@ -1685,7 +1650,7 @@ body {
   padding: 58px 26px 38px;
   display: flex;
   position: relative;
-  box-shadow: 0 12px 34px rgba(132, 34, 56, 0.09);
+  box-shadow: 0 12px 34px rgba(107, 18, 38, 0.09);
 }
 
 .rv .rv-card--full-arch::before {
@@ -1711,9 +1676,9 @@ body {
 .rv-rsvp-kicker {
   font-family: var(--caps);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 13.5px;
   letter-spacing: 0.38em;
-  color: var(--gold-deep);
+  color: var(--maroon);
   margin-top: 6px;
 }
 
@@ -1726,8 +1691,9 @@ body {
 .rv-arch-sub {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 17px;
-  color: var(--body);
+  font-weight: 500;
+  font-size: 17.5px;
+  color: var(--maroon);
   max-width: 24ch;
   line-height: 1.35;
 }
@@ -1756,8 +1722,8 @@ body {
 }
 
 .rv .rv-lab {
-  color: var(--emerald);
-  font-size: 17px;
+  color: var(--maroon-deep);
+  font-size: 17.5px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1765,24 +1731,25 @@ body {
 .rv .rv-field {
   width: 100%;
   min-height: 48px;
-  color: var(--body);
+  color: var(--maroon-deep);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
   background: #fffefa;
-  border: 1px solid rgba(184, 140, 62, 0.65);
+  border: 1px solid rgba(184, 140, 62, 0.7);
   border-radius: 14px;
   outline: none;
   padding: 11px 16px;
   font-size: 18px;
+  font-weight: 500;
   line-height: 1.4;
 }
 
 .rv .rv-field::placeholder {
-  color: rgba(93, 78, 74, 0.5);
+  color: rgba(117, 23, 45, 0.52);
 }
 
 .rv .rv-field:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(140, 36, 59, 0.14);
+  box-shadow: 0 0 0 3px rgba(115, 22, 43, 0.14);
 }
 
 .rv .rv-field[aria-invalid="true"] {
@@ -1790,14 +1757,16 @@ body {
 }
 
 .rv .rv-err {
-  color: #b22434;
+  color: #a61428;
+  font-weight: 600;
   font-size: 15px;
   line-height: 1.35;
 }
 
 .rv .rv-hintline {
-  color: var(--ink-soft);
-  font-size: 15px;
+  color: var(--maroon);
+  font-size: 15.5px;
+  font-weight: 500;
   font-style: italic;
   line-height: 1.35;
 }
@@ -1810,16 +1779,16 @@ body {
 
 .rv .rv-chip {
   min-height: 44px;
-  color: var(--ink);
+  color: var(--maroon-deep);
   cursor: pointer;
   transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
-  border: 1px solid rgba(140, 36, 59, 0.48);
+  border: 1px solid rgba(115, 22, 43, 0.55);
   border-radius: 24px;
   align-items: center;
   gap: 8px;
   padding: 9px 17px;
   font-size: 16.5px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   display: inline-flex;
   position: relative;
@@ -1853,9 +1822,9 @@ body {
 .rv .rv-step {
   width: 44px;
   height: 44px;
-  color: var(--ink);
+  color: var(--maroon-deep);
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
-  border: 1px solid rgba(140, 36, 59, 0.5);
+  border: 1px solid rgba(115, 22, 43, 0.55);
   border-radius: 50%;
   place-items: center;
   display: grid;
@@ -1883,6 +1852,7 @@ body {
   min-width: 32px;
   font-family: var(--num);
   font-size: 26px;
+  font-weight: 600;
   color: var(--maroon-deep);
 }
 
@@ -1943,7 +1913,8 @@ body {
 }
 
 .rv .rv-thanks p {
-  color: var(--body);
+  color: var(--maroon);
+  font-weight: 500;
   font-size: 18px;
   line-height: 1.5;
   max-width: 30ch;
@@ -1958,32 +1929,32 @@ body {
   align-items: center;
   gap: 10px;
   padding: 30px 24px;
-  background: rgba(255, 254, 250, 0.86);
-  border: 1px solid rgba(184, 140, 62, 0.58);
+  background: rgba(255, 254, 250, 0.9);
+  border: 1px solid rgba(184, 140, 62, 0.65);
   position: relative;
-  box-shadow: 0 8px 24px rgba(132, 34, 56, 0.07);
+  box-shadow: 0 8px 24px rgba(107, 18, 38, 0.08);
 }
 
 .rv-hashtag-box::before {
   content: "";
   pointer-events: none;
-  border: 1px solid rgba(184, 140, 62, 0.3);
+  border: 1px solid rgba(184, 140, 62, 0.34);
   position: absolute;
   inset: 9px;
 }
 
 .rv-hash-kicker {
   font-family: var(--caps);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.34em;
-  color: var(--gold-deep);
+  color: var(--maroon);
   margin-top: 2px;
 }
 
 .rv-hash-tag {
   font-family: var(--script);
-  font-size: clamp(34px, 9vw, 44px);
+  font-size: clamp(36px, 9.5vw, 46px);
   line-height: 1.15;
   color: var(--maroon-deep);
 }
@@ -1991,8 +1962,9 @@ body {
 .rv-hash-sub {
   font-family: var(--serif);
   font-style: italic;
+  font-weight: 500;
   font-size: 17.5px;
-  color: var(--body);
+  color: var(--maroon);
   max-width: 28ch;
   line-height: 1.4;
   margin-bottom: 4px;
@@ -2000,7 +1972,6 @@ body {
 
 /* ==========================================================================
    PAGE 10: DEEP ROYAL MAROON EMBOSSED PAISLEY CLOSING FOOTER
-   (Stays deep dramatic velvet maroon matching the Cover Envelope!)
    ========================================================================== */
 .rv .rv-closing {
   background: var(--maroon-velvet) url("assets/closing-paper.webp") center / cover;
@@ -2042,7 +2013,7 @@ body {
 }
 
 .rv .rv-c-intro p {
-  color: rgba(255, 250, 242, 0.88);
+  color: rgba(255, 250, 242, 0.9);
   text-wrap: balance;
   max-width: 290px;
   font-size: 19px;
@@ -2051,21 +2022,29 @@ body {
 
 .rv .rv-c-sign {
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   display: flex;
 }
 
 .rv .rv-c-sign .rv-wl {
-  color: rgba(243, 224, 185, 0.9);
+  color: rgba(243, 224, 185, 0.92);
   font-size: 18px;
   font-style: italic;
 }
 
+/* Stylish Great Vibes calligraphy matching Page 2 */
 .rv .rv-c-sign .rv-who {
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 38px;
+  font-family: var(--couple-font);
+  font-size: clamp(36px, 9.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
   color: #fffaf2;
+  text-shadow: 0 2px 14px rgba(20, 3, 7, 0.45);
+}
+
+.rv-who-amp {
+  display: inline-block;
+  padding: 0 0.14em 0 0.08em;
 }
 
 .rv-closing-rule {
@@ -2079,15 +2058,16 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 4px 0;
 }
 
+/* Refined slightly smaller Jai Swaminarayan with comfortable mobile breathing space */
 .rv-jai {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(38px, 10.5vw, 68px);
-  line-height: 1.1;
+  font-size: clamp(29px, 7.6vw, 48px);
+  line-height: 1.12;
   letter-spacing: 0.03em;
   color: #fffaf2;
   text-shadow: 0 3px 22px rgba(221, 176, 92, 0.35), 0 2px 12px rgba(20, 3, 7, 0.45);
@@ -2095,7 +2075,7 @@ body {
 
 .rv-family-line {
   font-family: var(--caps);
-  font-size: clamp(11.5px, 3vw, 14.5px);
+  font-size: clamp(11.5px, 3vw, 14px);
   letter-spacing: 0.16em;
   color: #f2d9a2;
   line-height: 1.6;
@@ -2110,7 +2090,7 @@ body {
 }
 
 .rv .rv-c-foot i {
-  color: rgba(255, 250, 242, 0.84);
+  color: rgba(255, 250, 242, 0.86);
 }
 
 .rv .rv-c-foot b {
@@ -2152,7 +2132,7 @@ body {
   }
 
   .invite-card {
-    width: 448px;
+    width: 454px;
   }
 
   .invite-fg {
@@ -2161,7 +2141,7 @@ body {
   }
 
   .invite-name {
-    font-size: 50px;
+    font-size: 60px;
   }
 
   /* Alternating Left / Right Zig-Zag Hinged Event Cards on Desktop */
@@ -2179,60 +2159,55 @@ body {
   }
 
   .event-card-inner {
-    width: 500px;
+    width: 506px;
+  }
+
+  .event-card-body {
+    top: 5.5%;
+    padding-top: 2.5%;
+    gap: 8px;
   }
 
   .event-illustration {
-    width: 34%;
-    max-width: 146px;
+    width: 28%;
+    max-width: 128px;
   }
 
-  /* Desktop event typography: refined 2 points smaller than v1 */
   .event-name {
-    font-size: 2.95rem;
+    font-size: 3.3rem;
   }
 
   .event-name--mid {
-    font-size: 2.6rem;
+    font-size: 2.95rem;
   }
 
   .event-name--compact {
-    font-size: 2.35rem;
+    font-size: 2.65rem;
   }
 
   .event-sub {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .event-date {
-    font-size: 11.5px;
+    font-size: 14px;
   }
 
   .event-time {
-    font-size: 11.5px;
+    font-size: 14px;
   }
 
   .event-venue {
-    font-size: 15.5px;
+    font-size: 18.5px;
   }
 
   .event-note {
-    font-size: 12.2px;
-    max-width: 74%;
-  }
-
-  .color-dot {
-    width: 19px;
-    height: 19px;
-  }
-
-  .color-palette--dense .color-dot {
-    width: 17px;
-    height: 17px;
+    font-size: 14.5px;
+    max-width: 78%;
   }
 
   .event-map {
-    font-size: 10px;
+    font-size: 10.5px;
   }
 
   .evt-decor {
@@ -2270,10 +2245,22 @@ body {
     margin-top: min(calc(var(--svh) * 0.019), 18px);
   }
 
-  /* Desktop Hero: Cleaned single-flag Akshardham raised majestically higher! */
+  /* Desktop Hero: Cleaned single-flag Akshardham + Smaller Swami Shreeji + Larger Sanskrit Shloka */
   .rv .rv-hero {
+    background: radial-gradient(90% 55% at 50% 18%, #fffdf9 0%, #fcf0e6 58%, #f8e7db 100%);
     min-height: 760px;
     padding-top: clamp(16px, 2.2svh, 28px);
+  }
+
+  .rv .rv-hero-art::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    z-index: 1;
+    background: linear-gradient(var(--sky), rgba(252, 244, 237, 0));
   }
 
   .rv .rv-hero-text {
@@ -2285,25 +2272,26 @@ body {
   }
 
   .rv .rv-hl img {
-    height: min(78svh, 60vw);
+    top: auto;
+    height: min(74svh, 58vw);
     object-fit: cover;
     object-position: 50% 100%;
   }
 
   .rv .rv-god-img {
     width: auto;
-    height: clamp(148px, 19.5svh, 192px);
+    height: clamp(144px, 19svh, 186px);
     max-height: none;
   }
 
   .rv .rv-swami-title {
-    font-size: 24px;
+    font-size: 18px;
   }
 
   .rv .rv-shloka {
-    font-size: 18px;
-    line-height: 1.42;
-    max-width: 640px;
+    font-size: 22px;
+    line-height: 1.5;
+    max-width: 680px;
   }
 
   .rv .rv-h2 {
@@ -2430,8 +2418,8 @@ body {
   }
 
   .rv .rv-c-sign .rv-who {
-    font-size: 40px;
-    line-height: 48px;
+    font-size: 54px;
+    line-height: 1.15;
   }
 }
 

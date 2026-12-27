@@ -293,8 +293,8 @@
     const hl = q("hl");
     const heroMid = hl ? hl.querySelector(".rv-l-mid") : null;
     if (hl && heroMid) {
-      gsap.set(heroMid, { transformOrigin: "50% 72%", scale: 0.87, force3D: true });
-      gsap.set(hl, { filter: "brightness(1.28) saturate(0.88)" });
+      gsap.set(heroMid, { transformOrigin: "50% 65%", scale: desktop ? 0.88 : 0.95, force3D: true });
+      gsap.set(hl, { filter: "brightness(1.22) saturate(0.92)" });
     }
 
     const burst = q("burst");
