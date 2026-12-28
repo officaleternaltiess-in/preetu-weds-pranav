@@ -12,7 +12,7 @@
   <link rel="preload" as="image" href="assets/seal.webp" />
   <link rel="preload" as="image" href="assets/god-transparent.webp" />
 
-  <!-- Google Fonts: stylish Great Vibes couple script, Noto Serif Devanagari Sanskrit, Cormorant Garamond, EB Garamond, Cinzel, Pinyon Script, Tangerine, Newsreader -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Noto+Serif+Devanagari:wght@500;600;700&family=Pinyon+Script&family=Tangerine:wght@400;700&display=swap" rel="stylesheet" />
@@ -160,7 +160,7 @@
     <main id="rvMain" inert>
 
       <!-- =======================================================
-           PAGE 1: DIVINE BLESSINGS, GOD & GURUS + SANSKRIT SHLOKA + AKSHARDHAM MANDIR
+           PAGE 1: || SWAMI SHREEJI || ON TOP + GOD & GURUS + SANSKRIT SHLOKA + AKSHARDHAM MANDIR
            ======================================================= -->
       <header class="rv-hero" id="hero">
         <!-- Responsive Single-Flag Clean Akshardham Mandir Backdrop -->
@@ -173,8 +173,10 @@
           </div>
         </div>
 
-        <!-- Top Divine Space: Transparent God & Gurus + Compact Swami Shreeji + Larger Sanskrit Shloka -->
+        <!-- Top Divine Space: || Swami Shreeji || at top -> God & Gurus -> Sanskrit Shloka -->
         <div class="rv-hero-text">
+          <p class="rv-swami-title" data-hero>||&nbsp;Swami Shreeji&nbsp;||</p>
+
           <div class="rv-god-wrap" data-hero>
             <img
               src="assets/god-transparent.webp"
@@ -183,16 +185,14 @@
             />
           </div>
 
-          <p class="rv-swami-title" data-hero>&ldquo;Swami Shreeji&rdquo;</p>
-
           <p class="rv-shloka" lang="sa" data-hero>
             गुणातीतोऽक्षरं ब्रह्म भगवान् पुरुषोत्तमः।<br />
             जनो जानन्निदं सत्यं मुच्यते भवबन्धनात्॥
           </p>
         </div>
 
-        <!-- Subtle scroll cue -->
-        <a href="#invite" class="rv-scroll-cue" data-hero aria-label="Scroll to invitation details">
+        <!-- Subtle scroll cue pointing to Page 2 (Scratch & Countdown) -->
+        <a href="#countdown" class="rv-scroll-cue" data-hero aria-label="Scroll to save the date">
           <span>Scroll</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9" />
@@ -201,247 +201,8 @@
       </header>
 
       <!-- =======================================================
-           PAGE 2 (SLIDE 3): COUPLE & PARENTS MUGHAL-ARCH SLIDE
-           All text in crisp visible Maroon + Stylish Great Vibes Couple Font
-           ======================================================= -->
-      <section class="invite-section" id="invite" aria-labelledby="inviteHeading">
-        <div class="invite-bg" aria-hidden="true">
-          <img src="assets/invite_bg.webp" alt="" loading="lazy" />
-        </div>
-
-        <!-- Swaying royal maroon & antique gold Mughal hanging lamps -->
-        <img src="assets/invite_fg.webp" alt="" class="invite-fg" aria-hidden="true" loading="lazy" />
-
-        <div class="invite-card reveal-item" id="inviteCard">
-          <img src="assets/invite_card.webp" alt="" class="invite-card-frame" aria-hidden="true" loading="lazy" />
-
-          <div class="invite-card-text">
-            <h2 class="rv-vh" id="inviteHeading">Wedding Invitation of Preetu and Pranav</h2>
-
-            <p class="invite-overline">With the divine blessings of</p>
-
-            <p class="invite-divine-names">
-              Shri Akshar Purushottam Maharaj<br />
-              &amp; Guruhari Mahant Swami Maharaj
-            </p>
-
-            <p class="invite-kicker">
-              We joyfully invite you to bless the wedding of our beloved children
-            </p>
-
-            <img src="assets/element_1.webp" alt="" class="invite-rule" aria-hidden="true" loading="lazy" />
-
-            <div class="invite-names">
-              <div class="invite-person">
-                <p class="invite-name">Preetu</p>
-                <p class="invite-parent">(D/O Mr. Bipin Thakkar &amp; Mrs. Leena Thakkar)</p>
-              </div>
-
-              <span class="invite-amp" aria-hidden="true">&amp;</span>
-
-              <div class="invite-person">
-                <p class="invite-name">Pranav</p>
-                <p class="invite-parent">(S/O Mr. Mahendra Thakkar &amp; Mrs. Trupti Thakkar)</p>
-              </div>
-            </div>
-
-            <img src="assets/element_1.webp" alt="" class="invite-rule" aria-hidden="true" loading="lazy" />
-
-            <div class="invite-meta">
-              <p class="invite-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
-              <p class="invite-venue">Shanti Resort, Valsad</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =======================================================
-           PAGES 3–8: OUR EVENTS
-           1. Mandap Muhrat -> 2. Engagement -> 3. Sangeet ->
-           4. Haldi (10 AM) -> 5. Grah Shanti (11 AM) -> 6. Wedding (6 PM)
-           All text in crisp visible Maroon, larger typography, top-aligned icons, no dots
-           ======================================================= -->
-      <section class="events-section" id="events" aria-labelledby="eventsHeading">
-        <!-- Ambient floating ornaments (natural peacock & nazar preserved) -->
-        <div class="events-decor" aria-hidden="true">
-          <img src="assets/event_3.webp" alt="" class="evt-decor evt-d1" loading="lazy" />
-          <img src="assets/event_1.webp" alt="" class="evt-decor evt-d2" loading="lazy" />
-          <img src="assets/event_6.webp" alt="" class="evt-decor evt-d3" loading="lazy" />
-          <img src="assets/event_4.webp" alt="" class="evt-decor evt-d4" loading="lazy" />
-          <img src="assets/event_3.webp" alt="" class="evt-decor evt-d5" loading="lazy" />
-          <img src="assets/event_6.webp" alt="" class="evt-decor evt-d6" loading="lazy" />
-          <img src="assets/event_2.webp" alt="" class="evt-decor evt-d7" loading="lazy" />
-          <img src="assets/event_1.webp" alt="" class="evt-decor evt-d8" loading="lazy" />
-          <img src="assets/event_5.webp" alt="" class="evt-decor evt-d9" loading="lazy" />
-          <img src="assets/event_6.webp" alt="" class="evt-decor evt-d10" loading="lazy" />
-        </div>
-
-        <div class="events-header reveal-item">
-          <p class="events-eyebrow">CELEBRATION JOURNEY</p>
-          <h2 class="events-title" id="eventsHeading">Our Events</h2>
-          <img src="assets/border_4.webp" alt="" class="events-divider" aria-hidden="true" loading="lazy" />
-        </div>
-
-        <div class="events-list" id="eventsList">
-
-          <!-- EVENT 1 (LEFT): Mandap Muhrat & Ganesh Sthapna -->
-          <article class="event-card event-card--left">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/mandap.webp" alt="Mandap Muhrat and Ganesh Sthapna illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name event-name--compact">Mandap Muhrat<br /><span>&amp; Ganesh Sthapna</span></h3>
-                  <p class="event-sub">Followed by Satsang Diksha Yagna</p>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">25<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">10:00 AM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">Colors Encouraged: Orange &amp; Gold</p>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- EVENT 2 (RIGHT): Engagement Ceremony -->
-          <article class="event-card event-card--right">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/engagement.webp" alt="Engagement ceremony velvet ring box illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name event-name--mid">Engagement<br /><span>Ceremony</span></h3>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">25<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">5:00 PM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">
-                    Colors Encouraged:<br />
-                    Females: Pastels &middot; Males: Deeper Shades<br />
-                    <span class="event-note-sub">(Pink, Blue, Green, Off White, Black, Brown, Wine)</span>
-                  </p>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- EVENT 3 (LEFT): Sangeet Sandhya -->
-          <article class="event-card event-card--left">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/sangeet.webp" alt="Sangeet Sandhya dholak and shehnai illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name event-name--mid">Sangeet Sandhya</h3>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">25<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">6:00 PM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">
-                    Colors Encouraged:<br />
-                    Females: Pastels &middot; Males: Deeper Shades<br />
-                    <span class="event-note-sub">(Pink, Blue, Green, Off White, Black, Brown, Wine)</span>
-                  </p>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- EVENT 4 (RIGHT): Haldi (BEFORE Grah Shanti, 10:00 AM) -->
-          <article class="event-card event-card--right">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/haldi.webp" alt="Haldi brass bowl and marigold illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name">Haldi</h3>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">10:00 AM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">Colors Encouraged: Lavender &amp; Off White</p>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- EVENT 5 (LEFT): Grah Shanti (AFTER Haldi, 11:00 AM) -->
-          <article class="event-card event-card--left">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/grah-shanti.webp" alt="Grah Shanti sacred puja kalash illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name">Grah Shanti</h3>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">11:00 AM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">Colors Encouraged: Maroon, Red, Lavender &amp; Off White</p>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- EVENT 6 (RIGHT): Wedding -->
-          <article class="event-card event-card--right">
-            <div class="event-card-inner">
-              <div class="event-card-panel">
-                <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
-                <div class="event-card-body">
-                  <img src="assets/shaadi.webp" alt="Royal wedding mandap illustration" class="event-illustration" loading="lazy" />
-                  <h3 class="event-name">Wedding</h3>
-                  <span class="event-rule" aria-hidden="true"></span>
-                  <div class="event-datetime">
-                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
-                    <p class="event-time">6:00 PM</p>
-                  </div>
-                  <p class="event-venue">Shanti Resort, Valsad</p>
-                  <p class="event-note">Surprise us with colors of your choice!</p>
-                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-                    OPEN IN MAPS
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- =======================================================
-           PAGE 9 (PART 1): COUNTDOWN & GOLD FOIL SCRATCH SAVE-THE-DATE
+           PAGE 2: GOLD FOIL SCRATCH SAVE-THE-DATE & COUNTDOWN
+           (Right after Akshardham slide!)
            ======================================================= -->
       <section class="rv-save" id="countdown" aria-labelledby="saveHeading">
         <div class="rv-petals" data-rv="save-petals" aria-hidden="true"></div>
@@ -512,7 +273,258 @@
       </section>
 
       <!-- =======================================================
-           PAGE 9 (PART 2): FULL SEMICIRCULAR ARCH RSVP + HASHTAG
+           PAGE 3: COUPLE & PARENTS MUGHAL-ARCH SLIDE
+           Larger top blessings/invite copy + rich breathing space
+           ======================================================= -->
+      <section class="invite-section" id="invite" aria-labelledby="inviteHeading">
+        <div class="invite-bg" aria-hidden="true">
+          <img src="assets/invite_bg.webp" alt="" loading="lazy" />
+        </div>
+
+        <!-- Swaying royal maroon & antique gold Mughal hanging lamps -->
+        <img src="assets/invite_fg.webp" alt="" class="invite-fg" aria-hidden="true" loading="lazy" />
+
+        <div class="invite-card reveal-item" id="inviteCard">
+          <img src="assets/invite_card.webp" alt="" class="invite-card-frame" aria-hidden="true" loading="lazy" />
+
+          <div class="invite-card-text">
+            <h2 class="rv-vh" id="inviteHeading">Wedding Invitation of Preetu and Pranav</h2>
+
+            <div class="invite-blessings-block">
+              <p class="invite-overline">With the divine blessings of</p>
+
+              <p class="invite-divine-names">
+                Shri Akshar Purushottam Maharaj<br />
+                &amp; Guruhari Mahant Swami Maharaj
+              </p>
+
+              <p class="invite-kicker">
+                We joyfully invite you to bless the wedding of our beloved children
+              </p>
+            </div>
+
+            <img src="assets/element_1.webp" alt="" class="invite-rule" aria-hidden="true" loading="lazy" />
+
+            <div class="invite-names">
+              <div class="invite-person">
+                <p class="invite-name">Preetu</p>
+                <p class="invite-parent">(D/O Mr. Bipin Thakkar &amp; Mrs. Leena Thakkar)</p>
+              </div>
+
+              <span class="invite-amp" aria-hidden="true">&amp;</span>
+
+              <div class="invite-person">
+                <p class="invite-name">Pranav</p>
+                <p class="invite-parent">(S/O Mr. Mahendra Thakkar &amp; Mrs. Trupti Thakkar)</p>
+              </div>
+            </div>
+
+            <img src="assets/element_1.webp" alt="" class="invite-rule" aria-hidden="true" loading="lazy" />
+
+            <div class="invite-meta">
+              <p class="invite-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
+              <p class="invite-venue">Shanti Resort, Valsad</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PAGES 4–9: OUR EVENTS
+           Generous breathing space between lines, Title Case "Open in Maps",
+           Engagement & Sangeet without specific color lists
+           ======================================================= -->
+      <section class="events-section" id="events" aria-labelledby="eventsHeading">
+        <!-- Ambient floating ornaments (natural peacock & nazar preserved) -->
+        <div class="events-decor" aria-hidden="true">
+          <img src="assets/event_3.webp" alt="" class="evt-decor evt-d1" loading="lazy" />
+          <img src="assets/event_1.webp" alt="" class="evt-decor evt-d2" loading="lazy" />
+          <img src="assets/event_6.webp" alt="" class="evt-decor evt-d3" loading="lazy" />
+          <img src="assets/event_4.webp" alt="" class="evt-decor evt-d4" loading="lazy" />
+          <img src="assets/event_3.webp" alt="" class="evt-decor evt-d5" loading="lazy" />
+          <img src="assets/event_6.webp" alt="" class="evt-decor evt-d6" loading="lazy" />
+          <img src="assets/event_2.webp" alt="" class="evt-decor evt-d7" loading="lazy" />
+          <img src="assets/event_1.webp" alt="" class="evt-decor evt-d8" loading="lazy" />
+          <img src="assets/event_5.webp" alt="" class="evt-decor evt-d9" loading="lazy" />
+          <img src="assets/event_6.webp" alt="" class="evt-decor evt-d10" loading="lazy" />
+        </div>
+
+        <div class="events-header reveal-item">
+          <p class="events-eyebrow">CELEBRATION JOURNEY</p>
+          <h2 class="events-title" id="eventsHeading">Our Events</h2>
+          <img src="assets/border_4.webp" alt="" class="events-divider" aria-hidden="true" loading="lazy" />
+        </div>
+
+        <div class="events-list" id="eventsList">
+
+          <!-- EVENT 1 (LEFT): Mandap Muhrat & Ganesh Sthapna -->
+          <article class="event-card event-card--left">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/mandap.webp" alt="Mandap Muhrat and Ganesh Sthapna illustration" class="event-illustration" loading="lazy" />
+                  <div class="event-head">
+                    <h3 class="event-name event-name--compact">Mandap Muhrat<br /><span>&amp; Ganesh Sthapna</span></h3>
+                    <p class="event-sub">Followed by<br />Satsang Diksha Yagna</p>
+                  </div>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">25<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">10:00 AM</p>
+                  </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">Colors Encouraged: Orange &amp; Gold</p>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    Open in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 2 (RIGHT): Engagement Ceremony -->
+          <article class="event-card event-card--right">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/engagement.webp" alt="Engagement ceremony velvet ring box illustration" class="event-illustration" loading="lazy" />
+                  <div class="event-head">
+                    <h3 class="event-name event-name--mid">Engagement<br /><span>Ceremony</span></h3>
+                  </div>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">25<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">5:00 PM</p>
+                  </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">
+                    Colors Encouraged:<br />
+                    Females in Pastels &amp; Males in Deeper Shades
+                  </p>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    Open in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 3 (LEFT): Sangeet Sandhya -->
+          <article class="event-card event-card--left">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/sangeet.webp" alt="Sangeet Sandhya dholak and shehnai illustration" class="event-illustration" loading="lazy" />
+                  <div class="event-head">
+                    <h3 class="event-name event-name--mid">Sangeet Sandhya</h3>
+                  </div>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">25<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">6:00 PM</p>
+                  </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">
+                    Colors Encouraged:<br />
+                    Females in Pastels &amp; Males in Deeper Shades
+                  </p>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    Open in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 4 (RIGHT): Haldi (BEFORE Grah Shanti, 10:00 AM) -->
+          <article class="event-card event-card--right">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/haldi.webp" alt="Haldi brass bowl and marigold illustration" class="event-illustration" loading="lazy" />
+                  <div class="event-head">
+                    <h3 class="event-name">Haldi</h3>
+                  </div>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">10:00 AM</p>
+                  </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">Colors Encouraged: Lavender &amp; Off White</p>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    Open in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 5 (LEFT): Grah Shanti (AFTER Haldi, 11:00 AM) -->
+          <article class="event-card event-card--left">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_left.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/grah-shanti.webp" alt="Grah Shanti sacred puja kalash illustration" class="event-illustration" loading="lazy" />
+                  <div class="event-head">
+                    <h3 class="event-name">Grah Shanti</h3>
+                  </div>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">11:00 AM</p>
+                  </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">Colors Encouraged: Maroon, Red, Lavender &amp; Off White</p>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    Open in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EVENT 6 (RIGHT): Wedding -->
+          <article class="event-card event-card--right">
+            <div class="event-card-inner">
+              <div class="event-card-panel">
+                <img src="assets/Event_Card_right.webp" alt="" class="event-card-frame" aria-hidden="true" loading="lazy" />
+                <div class="event-card-body">
+                  <img src="assets/shaadi.webp" alt="Royal wedding mandap illustration" class="event-illustration" loading="lazy" />
+                  <div class="event-head">
+                    <h3 class="event-name">Wedding</h3>
+                  </div>
+                  <span class="event-rule" aria-hidden="true"></span>
+                  <div class="event-datetime">
+                    <p class="event-date">26<span class="date-ord">TH</span> JANUARY 2027</p>
+                    <p class="event-time">6:00 PM</p>
+                  </div>
+                  <p class="event-venue">Shanti Resort, Valsad</p>
+                  <p class="event-note">Surprise us with colors of your choice!</p>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Resorts+Tithal+Valsad+Gujarat" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 11 14" fill="currentColor" aria-hidden="true"><path d="M5.5 0C2.46 0 0 2.46 0 5.5c0 4.13 5.5 8.5 5.5 8.5S11 9.63 11 5.5C11 2.46 8.54 0 5.5 0zm0 7.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+                    Open in Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PAGE 10: FULL SEMICIRCULAR ARCH RSVP + LIMITATIONS + HASHTAG
            ======================================================= -->
       <section class="rv-reply" id="rsvp" aria-labelledby="rsvpHeading">
         <div class="rv-card rv-card--full-arch" data-r>
@@ -525,7 +537,7 @@
           </div>
 
           <form class="rv-rform" id="rsvpForm" novalidate>
-            <fieldset>
+            <fieldset id="rsvpFieldset">
               <div class="rv-f">
                 <span class="rv-lab">Will you come?</span>
                 <div class="rv-chips" role="radiogroup" aria-label="Attendance response">
@@ -541,21 +553,42 @@
               </div>
 
               <div class="rv-f">
-                <label class="rv-lab" for="guestName">Your Name</label>
-                <input class="rv-field" id="guestName" name="name" type="text" placeholder="Full name" autocomplete="name" required />
-                <p class="rv-err" id="nameErr" hidden>Please enter your name so the family knows who is responding.</p>
+                <label class="rv-lab" for="guestName">Your Name <span class="rv-req" aria-hidden="true">*</span></label>
+                <input
+                  class="rv-field"
+                  id="guestName"
+                  name="name"
+                  type="text"
+                  minlength="2"
+                  maxlength="50"
+                  placeholder="Full name (2–50 letters)"
+                  autocomplete="name"
+                  required
+                />
+                <p class="rv-err" id="nameErr" hidden>Please enter your full name (2–50 letters only).</p>
               </div>
 
               <div class="rv-f">
-                <label class="rv-lab" for="guestPhone">Your Phone Number</label>
-                <input class="rv-field" id="guestPhone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" />
-                <p class="rv-hintline">Only Preetu &amp; Pranav&rsquo;s family sees it.</p>
+                <label class="rv-lab" for="guestPhone">Your Phone Number <span class="rv-req" aria-hidden="true">*</span></label>
+                <input
+                  class="rv-field"
+                  id="guestPhone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  maxlength="16"
+                  placeholder="10-digit mobile no. (e.g. 9876543210)"
+                  autocomplete="tel"
+                  required
+                />
+                <p class="rv-hintline">10-digit number required. Only Preetu &amp; Pranav&rsquo;s family sees it.</p>
+                <p class="rv-err" id="phoneErr" hidden>Please enter a valid 10-digit mobile number.</p>
               </div>
 
               <div class="rv-more" id="rsvpMore">
                 <div>
                   <div class="rv-f">
-                    <span class="rv-lab">How many of you?</span>
+                    <span class="rv-lab">How many of you? <span class="rv-limit-tag">(Max 6 guests)</span></span>
                     <div class="rv-stepper">
                       <button type="button" class="rv-step" id="qtyMinus" aria-label="Decrease guest count" disabled>
                         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="8" x2="13" y2="8" /></svg>
@@ -577,10 +610,12 @@
                       <label class="rv-chip"><input type="checkbox" name="events" value="Grah Shanti" checked /><span>Grah Shanti</span></label>
                       <label class="rv-chip"><input type="checkbox" name="events" value="Wedding" checked /><span>Wedding</span></label>
                     </div>
+                    <p class="rv-err" id="eventsErr" hidden>Please select at least one celebration.</p>
                   </div>
                 </div>
               </div>
 
+              <p class="rv-err" id="submitErr" hidden></p>
               <button type="submit" class="rv-btn rv-btn-fill" id="rsvpSubmit">Send Our Reply</button>
             </fieldset>
           </form>
@@ -610,7 +645,7 @@
       </section>
 
       <!-- =======================================================
-           PAGE 10: ROYAL MAROON CLOSING FOOTER
+           PAGE 11: ROYAL MAROON CLOSING FOOTER
            ======================================================= -->
       <footer class="rv-closing" id="closing">
         <div class="rv-c-intro" data-r>

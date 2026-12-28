@@ -4,6 +4,21 @@
 (() => {
   "use strict";
 
+  /* ------------------------------------------------------------------------
+     GOOGLE SHEETS APPS SCRIPT ENDPOINT & RSVP LIMITATIONS
+     Deploy `rsvp-apps-script.gs` as a Web App ("Anyone" access) for Sheet:
+     https://docs.google.com/spreadsheets/d/1L6QHbjsFI2Wlurxkb91Ykr5HrWMEQgYIPdHZplnHzCk/edit
+     and paste your /exec URL below:
+     ------------------------------------------------------------------------ */
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEwAZ8L-QLPu-eAJ3LA39XlUC2chpVnw1DIEwm-zvH4XXu5xrkRSStd_EGCSgTFZzi/exec";
+
+  const RSVP_LIMITS = {
+    nameMin: 2,
+    nameMax: 50,
+    maxGuests: 6,
+    storageKey: "pp_wedding_rsvp_v1",
+  };
+
   const root = document.getElementById("rvRoot");
   const cover = document.getElementById("rvCover");
   const mainEl = document.getElementById("rvMain");
@@ -739,13 +754,75 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. INTERACTIVE RSVP FORM & COPY HASHTAG
+     8. INTERACTIVE RSVP FORM (WITH LIMITATIONS + GOOGLE SHEETS SYNC) & HASHTAG
      ------------------------------------------------------------------------ */
+  function validateGuestName(raw) {
+    const clean = String(raw || "").replace(/\s+/g, " ").trim();
+    if (clean.length < RSVP_LIMITS.nameMin || clean.length > RSVP_LIMITS.nameMax) {
+      return {
+        valid: false,
+        value: clean,
+        error: `Please enter your full name (${RSVP_LIMITS.nameMin}–${RSVP_LIMITS.nameMax} characters).`,
+      };
+    }
+    if (!/^[A-Za-z\u0900-\u097F\u0A80-\u0AFF][A-Za-z\u0900-\u097F\u0A80-\u0AFF\s.'-]{1,49}$/.test(clean)) {
+      return {
+        valid: false,
+        value: clean,
+        error: "Please enter a valid name using letters only (no numbers or symbols).",
+      };
+    }
+    return { valid: true, value: clean, error: "" };
+  }
+
+  function validatePhoneNumber(raw) {
+    const str = String(raw || "").trim();
+    const digits = str.replace(/\D/g, "");
+
+    let ten = "";
+    if (digits.length === 10) {
+      ten = digits;
+    } else if (digits.length === 11 && digits.startsWith("0")) {
+      ten = digits.slice(1);
+    } else if (digits.length === 12 && digits.startsWith("91")) {
+      ten = digits.slice(2);
+    }
+
+    if (ten) {
+      if (!/^[6-9]\d{9}$/.test(ten)) {
+        return {
+          valid: false,
+          normalized: "",
+          error: "Please enter a valid 10-digit Indian mobile number starting with 6–9.",
+        };
+      }
+      return {
+        valid: true,
+        normalized: `+91 ${ten.slice(0, 5)} ${ten.slice(5)}`,
+        error: "",
+      };
+    }
+
+    if (str.startsWith("+") && !str.startsWith("+91") && digits.length >= 10 && digits.length <= 15) {
+      return { valid: true, normalized: `+${digits}`, error: "" };
+    }
+
+    return {
+      valid: false,
+      normalized: "",
+      error: "Please enter a valid 10-digit mobile number (e.g. 9876543210).",
+    };
+  }
+
   function initRSVP() {
     const form = document.getElementById("rsvpForm");
     const moreWrap = document.getElementById("rsvpMore");
     const nameInput = document.getElementById("guestName");
     const nameErr = document.getElementById("nameErr");
+    const phoneInput = document.getElementById("guestPhone");
+    const phoneErr = document.getElementById("phoneErr");
+    const eventsErr = document.getElementById("eventsErr");
+    const submitErr = document.getElementById("submitErr");
     const qtyMinus = document.getElementById("qtyMinus");
     const qtyPlus = document.getElementById("qtyPlus");
     const qtyVal = document.getElementById("qtyVal");
@@ -759,9 +836,10 @@
 
     let qty = 1;
     function syncQty() {
+      qty = Math.max(1, Math.min(RSVP_LIMITS.maxGuests, qty));
       if (qtyVal) qtyVal.textContent = String(qty);
       if (qtyMinus) qtyMinus.disabled = qty <= 1;
-      if (qtyPlus) qtyPlus.disabled = qty >= 20;
+      if (qtyPlus) qtyPlus.disabled = qty >= RSVP_LIMITS.maxGuests;
     }
 
     if (qtyMinus) {
@@ -774,18 +852,20 @@
     }
     if (qtyPlus) {
       qtyPlus.addEventListener("click", () => {
-        if (qty < 20) {
+        if (qty < RSVP_LIMITS.maxGuests) {
           qty++;
           syncQty();
         }
       });
     }
+    syncQty();
 
     // Sync radio toggle & smooth collapse of guest/event section
     const attendRadios = Array.from(form.querySelectorAll('input[name="attend"]'));
     function syncAttend() {
       const attending = form.querySelector('input[name="attend"]:checked')?.value === "yes";
       if (moreWrap) moreWrap.classList.toggle("rv-shut", !attending);
+      if (!attending && eventsErr) eventsErr.hidden = true;
       attendRadios.forEach((r) => {
         r.closest(".rv-chip")?.classList.toggle("is-checked", r.checked);
       });
@@ -793,9 +873,15 @@
     attendRadios.forEach((r) => r.addEventListener("change", syncAttend));
     syncAttend();
 
-    // Sync checkbox pills for browsers without :has()
-    form.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-      const sync = () => cb.closest(".rv-chip")?.classList.toggle("is-checked", cb.checked);
+    // Sync checkbox pills & clear error on change
+    const eventCheckboxes = Array.from(form.querySelectorAll('input[name="events"]'));
+    eventCheckboxes.forEach((cb) => {
+      const sync = () => {
+        cb.closest(".rv-chip")?.classList.toggle("is-checked", cb.checked);
+        if (eventsErr && eventCheckboxes.some((c) => c.checked)) {
+          eventsErr.hidden = true;
+        }
+      };
       cb.addEventListener("change", sync);
       sync();
     });
@@ -804,21 +890,140 @@
       nameInput.addEventListener("input", () => {
         nameInput.removeAttribute("aria-invalid");
         if (nameErr) nameErr.hidden = true;
+        if (submitErr) submitErr.hidden = true;
       });
     }
 
-    form.addEventListener("submit", (e) => {
+    if (phoneInput) {
+      phoneInput.addEventListener("input", () => {
+        // Restrict strictly to digits, +, spaces, hyphens, parentheses
+        phoneInput.value = phoneInput.value.replace(/[^0-9+\-\s()]/g, "");
+        phoneInput.removeAttribute("aria-invalid");
+        if (phoneErr) phoneErr.hidden = true;
+        if (submitErr) submitErr.hidden = true;
+      });
+    }
+
+    // Restore prior RSVP from localStorage if guest already responded on this device
+    try {
+      const saved = JSON.parse(localStorage.getItem(RSVP_LIMITS.storageKey) || "null");
+      if (saved && saved.name) {
+        if (nameInput) nameInput.value = saved.name;
+        if (phoneInput && saved.phone) phoneInput.value = saved.phone;
+        if (typeof saved.guests === "number" && saved.guests >= 1) {
+          qty = Math.min(RSVP_LIMITS.maxGuests, saved.guests);
+          syncQty();
+        }
+        const savedAttend = saved.attending ? "yes" : "no";
+        const radio = form.querySelector(`input[name="attend"][value="${savedAttend}"]`);
+        if (radio) {
+          radio.checked = true;
+          syncAttend();
+        }
+      }
+    } catch (_) {}
+
+    let isSubmitting = false;
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const guestName = (nameInput?.value || "").trim();
-      if (!guestName) {
+      if (isSubmitting) return;
+      if (submitErr) submitErr.hidden = true;
+
+      const nameCheck = validateGuestName(nameInput?.value);
+      if (!nameCheck.valid) {
         nameInput?.setAttribute("aria-invalid", "true");
-        if (nameErr) nameErr.hidden = false;
+        if (nameErr) {
+          nameErr.textContent = nameCheck.error;
+          nameErr.hidden = false;
+        }
         nameInput?.focus();
         return;
       }
 
+      const phoneCheck = validatePhoneNumber(phoneInput?.value);
+      if (!phoneCheck.valid) {
+        phoneInput?.setAttribute("aria-invalid", "true");
+        if (phoneErr) {
+          phoneErr.textContent = phoneCheck.error;
+          phoneErr.hidden = false;
+        }
+        phoneInput?.focus();
+        return;
+      }
+
       const attending = form.querySelector('input[name="attend"]:checked')?.value === "yes";
-      const chosenEvents = Array.from(form.querySelectorAll('input[name="events"]:checked')).map((el) => el.value);
+      const chosenEvents = eventCheckboxes.filter((el) => el.checked).map((el) => el.value);
+
+      if (attending && chosenEvents.length === 0) {
+        if (eventsErr) eventsErr.hidden = false;
+        return;
+      }
+
+      const finalGuests = attending ? Math.max(1, Math.min(RSVP_LIMITS.maxGuests, qty)) : 0;
+
+      const payload = {
+        name: nameCheck.value,
+        phone: phoneCheck.normalized,
+        attendance: attending ? "Joyfully, YES" : "Sadly, NO",
+        guests: finalGuests,
+        events: attending ? chosenEvents : [],
+      };
+
+      const isScriptConfigured =
+        GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/") && !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR");
+
+      if (isScriptConfigured) {
+        try {
+          isSubmitting = true;
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending Reply...";
+          }
+          const resp = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          const rawText = await resp.text();
+          let data = null;
+          try {
+            data = JSON.parse(rawText);
+          } catch (_) {
+            data = null;
+          }
+          if (!resp.ok || !data || data.ok !== true) {
+            if (submitErr) {
+              submitErr.textContent =
+                (data && data.error) ||
+                "RSVP service is not responding with valid JSON yet. Please verify Code.gs and redeploy the Web App.";
+              submitErr.hidden = false;
+            }
+            return;
+          }
+        } catch (err) {
+          if (submitErr) {
+            submitErr.textContent = "Network error while saving your RSVP. Please try again.";
+            submitErr.hidden = false;
+          }
+          return;
+        } finally {
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Our Reply";
+          }
+        }
+      } else {
+        console.info("RSVP validated (paste Apps Script Web App URL in script.js to write to Google Sheet):", payload);
+      }
+
+      try {
+        localStorage.setItem(
+          RSVP_LIMITS.storageKey,
+          JSON.stringify({ name: nameCheck.value, phone: phoneCheck.normalized, attending, guests: finalGuests })
+        );
+      } catch (_) {}
 
       form.hidden = true;
       if (thanksBox) thanksBox.hidden = false;
@@ -827,14 +1032,14 @@
         if (thanksHeading) thanksHeading.textContent = "With heartfelt joy!";
         const evText = chosenEvents.length ? ` for ${chosenEvents.join(", ")}` : "";
         if (thanksMsg) {
-          thanksMsg.textContent = `Thank you, ${guestName}! We are delighted to welcome ${qty === 1 ? "you" : `your party of ${qty}`}${evText} at Shanti Resort, Valsad. Jai Swaminarayan!`;
+          thanksMsg.textContent = `Thank you, ${nameCheck.value}! We are delighted to welcome ${finalGuests === 1 ? "you" : `your party of ${finalGuests}`}${evText} at Shanti Resort, Valsad. Jai Swaminarayan!`;
         }
         const rect = (submitBtn || thanksBox).getBoundingClientRect();
         burstPetals(rect.left + rect.width / 2, rect.top, 26);
       } else {
         if (thanksHeading) thanksHeading.textContent = "We will miss you";
         if (thanksMsg) {
-          thanksMsg.textContent = `Thank you for letting us know, ${guestName}. Your warm blessings mean the world to Preetu & Pranav. Jai Swaminarayan!`;
+          thanksMsg.textContent = `Thank you for letting us know, ${nameCheck.value}. Your warm blessings mean the world to Preetu & Pranav. Jai Swaminarayan!`;
         }
       }
     });
